@@ -8,7 +8,7 @@
 
 - 공통 하네스 인터페이스와 Sema overlay: `docs/agent-harness.md`.
 - 현재 상태와 방향: `docs/HANDOFF.md`, `docs/status.md`, `docs/roadmap.md`.
-- architecture, public API, maintenance boundary: `docs/architecture.md`, `docs/public-api.md`, 완료된 `docs/milestones/0043-framework-contract-closure/spec.md`.
+- retirement boundary and historical architecture: `docs/retirement.md`, 완료된 `docs/milestones/0044-repository-retirement/spec.md`, `docs/architecture.md`, `docs/public-api.md`.
 
 <!-- agent-harness-baseline:start -->
 
@@ -115,8 +115,8 @@
 - container deployment는 `docs/operations-runbook.md`의 non-root, host-loopback, replica 1과 offline backup 경계를 약화하지 않는다.
 - performance evidence는 raw CPU/host output을 추적하지 않고 `docs/performance-slo.md`의 sanitized aggregate와 reference budget만 보존한다.
 - v1/stable publication은 `docs/release-admission.md`의 blocker와 machine-readable admission flag가 모두 해소되기 전에는 시도하지 않는다.
-- stable public surface는 ADR 0033의 HTTP `/v1` wire로 한정하고 Go `alpha`는 experimental로 유지한다. `/v0alpha2` compatibility route, 180일/2개 minor deprecation window와 security exception을 조용히 약화하지 않는다.
-- P32 stable framework contract closure와 maintenance handoff는 완료되었다. 현재 maintenance mode에서는 새 기능·game integration·deployment/migration program을 별도 재개 결정과 새 milestone 없이 시작하지 않는다.
+- ADR 0033의 HTTP `/v1` wire, `/v0alpha2` compatibility route와 180일/2개 minor 정책은 출고 당시의 역사적 evidence다. 2026-08-23 repository retirement가 모든 현재 지원 약속을 종료했다.
+- 저장소는 퇴역했다. 새 기능, maintenance, security fix, compatibility work 또는 release를 시작하지 않는다. 재개에는 GitHub archive 해제, owner의 명시적 결정, 새 milestone과 새 support/security policy가 필요하다.
 - Flow의 hidden true skill은 synthetic game result에만 사용하고 planner에는 visible rating만 전달한다.
 - closed population, outcome curve와 Elo update는 `docs/sema-flow.md`의 reference simulation이며 production MMR이나 scheduler contract로 승격하지 않는다.
 - Flow measurement는 `docs/sema-flow-measurement.md`의 player-weighted wait, time-weighted saturation과 fixed-point throughput 계약을 따르며 제품 SLA로 해석하지 않는다.

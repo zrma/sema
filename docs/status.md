@@ -2,7 +2,7 @@
 
 ## Current Lifecycle
 
-P0부터 P28 matcher V0 exit, P29 service productization entry, P30 authenticated service runtime, P31 service product readiness와 P32 Framework Contract Closure까지 세 단계가 모두 완료되었다. PostgreSQL primary가 durable authority이고 service는 stateless replica이며 Redis는 baseline에서 제외했다. provider-neutral authenticated `/v1`과 `/v0alpha2` compatibility lifecycle이 tenant isolation, historical idempotency, opaque pagination/polling과 실제 PostgreSQL composition을 검증한다. ADR 0033의 stable `/v1` scope와 numeric support policy, signed `v1.0.0`, `v0.4.0 ↔ v1.0.0` tagged matrix, migration/release gate와 stable admission을 검증했다. Sema는 기존 배포나 실제 game traffic을 이전하는 프로젝트가 아니며 현재 활성 development milestone 없이 maintenance mode에 있다.
+P0부터 P28 matcher V0 exit, P29 service productization entry, P30 authenticated service runtime, P31 service product readiness와 P32 Framework Contract Closure까지 세 단계가 모두 완료되었다. PostgreSQL primary가 durable authority이고 service는 stateless replica이며 Redis는 baseline에서 제외했다. provider-neutral authenticated `/v1`과 `/v0alpha2` compatibility lifecycle이 tenant isolation, historical idempotency, opaque pagination/polling과 실제 PostgreSQL composition을 검증한다. ADR 0033의 stable `/v1` scope와 당시의 numeric support policy, signed `v1.0.0`, `v0.4.0 ↔ v1.0.0` tagged matrix, migration/release gate와 stable admission을 검증했다. Sema는 기존 배포나 실제 game traffic을 이전하는 프로젝트가 아니며 2026-08-23부로 퇴역했다. 지원되는 버전과 활성 milestone은 없다.
 
 ## Established
 
@@ -161,10 +161,10 @@ P0부터 P28 matcher V0 exit, P29 service productization entry, P30 authenticate
 - role composition의 hard/soft 경계.
 - mixed-party battle royale과 현실적인 existing-roster backfill 분포.
 - append-only journal에는 아직 compaction, online backup와 numeric recovery SLO가 없다.
-- PostgreSQL PITR의 numeric recovery SLO, retention/support owner와 deployment-specific capacity calibration.
+- PostgreSQL PITR의 numeric recovery SLO, retention/support owner와 deployment-specific capacity calibration은 retirement 시점까지 결정되지 않았다.
 - future stable Go API의 별도 scope, package와 consumer evidence.
-- `/v0alpha2`의 실제 end-of-support version/date는 successor release cadence에 맞춰 공지해야 한다.
+- `/v0alpha2` successor release와 별도 end-of-support version/date는 계획하지 않는다. repository retirement date가 현재 지원 종료 경계다.
 
-## Maintenance Scope
+## Repository Retirement
 
-P32 Framework Contract Closure를 완료했고 활성 development milestone은 없다. stable 범위는 HTTP `/v1`, owner는 repository maintainers, 지원 기간은 successor 후 180일과 두 번의 후속 minor 중 더 긴 기간이다. 기본 작업은 security/dependency/toolchain maintenance, stable contract를 보존하는 bug·conformance·regression 수정, 문서·release reproducibility·supported compatibility matrix 유지로 제한한다. 실제 service integration이나 migration program은 자동 후속 작업이 아니며 별도 재개 결정과 새 milestone이 필요하다.
+P32 Framework Contract Closure 이후의 maintenance 기간도 종료했다. 현재 source, tag, release, 문서와 executable evidence는 역사적 참고 자료로 보존하지만 security/dependency/toolchain maintenance, bug fix, compatibility work와 새 release를 제공하지 않는다. 과거 support/deprecation 수치는 출고 당시의 계약 evidence이며 현재 지원 약속이 아니다. 재개에는 GitHub archive 해제, owner의 명시적 결정, 새 milestone과 새 support/security policy가 모두 필요하다. 자세한 경계는 `docs/retirement.md`가 소유한다.

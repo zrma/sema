@@ -5,7 +5,7 @@
 1. `AGENTS.md`와 `docs/agent-harness.md`를 읽는다.
 2. `jj status`로 기존 변경과 현재 change를 확인한다.
 3. `docs/development-stages.md`, `docs/status.md`, `docs/roadmap.md`, `docs/architecture.md`를 읽는다.
-4. maintenance boundary와 완료된 `docs/milestones/0043-framework-contract-closure/spec.md`의 acceptance, out-of-scope를 고정한다.
+4. `docs/retirement.md`와 완료된 `docs/milestones/0044-repository-retirement/spec.md`의 read-only boundary를 고정한다.
 5. focused validation 뒤 `scripts/check.sh`로 닫는다.
 
 ## Current Baseline
@@ -101,7 +101,7 @@
 
 ## Current Lifecycle
 
-P0 foundation부터 P28 matcher V0 exit, P29 service productization entry, P30 authenticated service runtime, P31 service product readiness와 P32 Framework Contract Closure까지 세 단계가 모두 완료되었다. PostgreSQL primary가 durable authority이고 stateless service replica를 허용하며 Redis는 baseline에 없다. `sema-service`, image, Compose와 primary runbook은 같은 표준 runtime을 가리키고 V0 journal은 optional import 및 development/reference compatibility surface다. reference client, two-replica matrix, standard workload, bounded observability/reference alert와 native destructive recovery gate가 repository-owned evidence를 제공한다. HTTP `/v1` scope, repository maintainer ownership, 180일/2개 minor support policy와 signed `v1.0.0` release를 검증했다. Sema는 기존 배포나 실제 game traffic을 이전하는 프로젝트가 아니며 현재 활성 development milestone 없이 maintenance mode에 있다.
+P0 foundation부터 P28 matcher V0 exit, P29 service productization entry, P30 authenticated service runtime, P31 service product readiness와 P32 Framework Contract Closure까지 세 단계가 모두 완료되었다. PostgreSQL primary가 durable authority이고 stateless service replica를 허용하며 Redis는 baseline에 없다. `sema-service`, image, Compose와 primary runbook은 같은 표준 runtime을 가리키고 V0 journal은 optional import 및 development/reference compatibility surface다. reference client, two-replica matrix, standard workload, bounded observability/reference alert와 native destructive recovery gate가 repository-owned evidence를 제공한다. HTTP `/v1` scope, repository maintainer ownership, 당시의 180일/2개 minor support policy와 signed `v1.0.0` release를 검증했다. 2026-08-23부로 저장소는 퇴역했고 지원되는 버전과 활성 milestone은 없다. 새 작업은 GitHub archive 해제, owner의 명시적 재개 결정, 새 milestone과 새 support/security policy 없이는 시작하지 않는다.
 
 ## Completion Rule
 

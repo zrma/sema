@@ -1,10 +1,12 @@
 # Wire Compatibility And Deprecation
 
+> 이 문서는 출고 당시 compatibility evidence를 보존한다. 2026-08-23 repository retirement로 모든 지원·deprecation 약속이 종료되었으며 현재 지원되는 wire version은 없다.
+
 ## Current Baseline
 
 표준 stable service wire는 `/v1`이다. P30의 `sema-target-smoke` client/report와 `/v0alpha2` lifecycle route를 `internal/wireconformance/testdata/p30-v0alpha2.json`의 첫 compatibility baseline으로 고정하고 ADR 0033의 지원 기간 동안 alias로 유지한다. `v0.3.0`과 `v0.4.0`이 이 service wire를 포함한 첫 두 tagged release이며 양방향 matrix를 release asset으로 보존한다.
 
-`sema-conformance`와 `sema.wire-conformance.v1`은 `/v1` standard 이름이다. `sema-target-smoke`와 `sema.target-smoke.v1`, `sema-target-server`는 P30 compatibility alias로 계속 보존한다. current client가 supported alpha predecessor service를 검사할 때는 `-api-version v0alpha2`를 명시한다.
+`sema-conformance`와 `sema.wire-conformance.v1`은 `/v1` standard 이름이었다. `sema-target-smoke`와 `sema.target-smoke.v1`, `sema-target-server`는 P30 compatibility evidence로 보존한다. historical alpha predecessor fixture를 검사할 때는 `-api-version v0alpha2`를 명시한다.
 
 ## Alpha Policy
 
@@ -35,6 +37,6 @@ stable 전환은 다음을 모두 요구한다.
 4. breaking migration, rollback limitation과 end-of-support 신호를 executable release gate에 연결한다.
 5. operational workload, failure, observability와 recovery gate가 계속 통과한다.
 
-ADR 0033은 stable 범위를 `/v1` wire로 한정하고 repository maintainers를 owner로 정했다. 최신 stable minor와 바로 이전 minor는 successor release 후 최소 180일 동안 지원하며, deprecated route/field/command는 두 번의 후속 minor와 180일 중 더 긴 기간 동안 보존한다. critical authentication, tenant isolation 또는 data-integrity security defect만 advisory, migration, rollback limitation, regression evidence와 end-of-support 신호를 갖춘 조기 예외가 될 수 있다.
+ADR 0033은 출고 시 stable 범위를 `/v1` wire로 한정하고 repository maintainers를 owner로 정했다. 최신 stable minor와 바로 이전 minor에 대한 180일 및 두 번의 후속 minor 정책은 당시 release admission 계약이었으며 repository retirement로 종료되었다.
 
-`/v0alpha2`는 같은 durable state를 사용하는 compatibility alias다. `v1.0.0` 이후 최소 180일과 두 번의 후속 minor release 중 더 긴 기간 동안 유지한다. 현재 machine-readable 신호는 `supported`와 `not_scheduled`이며 successor cadence가 실제 removal floor를 결정하면 release note와 manifest를 함께 갱신한다. 실제 game integration은 stable 판단의 필수 조건이 아니다. migration/release gate 연결이 완료되어 manifest의 `stable_admitted`는 `true`다.
+`/v0alpha2`는 같은 durable state를 사용하는 historical compatibility alias다. 기존 fixture와 tagged matrix는 보존하지만 더 이상 지원하지 않으며 successor release도 계획하지 않는다. manifest의 release block은 출고 evidence이고 retirement block이 현재 lifecycle을 소유한다.

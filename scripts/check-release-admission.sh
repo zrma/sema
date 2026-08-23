@@ -4,6 +4,11 @@ set -eu
 repo_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$repo_root"
 
+if grep -Fxq 'development_phase: retired' docs/REPO_MANIFEST.yaml; then
+  printf 'release admission failed: repository is retired; see docs/retirement.md\n' >&2
+  exit 1
+fi
+
 version=${1:-v0.0.0-test}
 printf '%s\n' "$version" | grep -Eq '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$' || {
   printf 'release admission failed: version must be a semantic version tag\n' >&2

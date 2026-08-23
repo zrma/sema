@@ -1,5 +1,7 @@
 # Service Wire Migration: v0alpha2 To v1
 
+> Historical migration guide. Repository retirement on 2026-08-23 ended support for both prefixes; no supported versions remain.
+
 ## Scope
 
 이 migration은 authenticated HTTP service wire만 다룬다. public Go `alpha` package와 V0 `/v0alpha1` development/reference service는 `v1` stable service wire 약속에 포함되지 않는다.
@@ -40,7 +42,7 @@ P30 command/report compatibility를 위한 `sema-target-smoke`는 `/v0alpha2`를
 
 두 prefix는 같은 durable authority와 resource identity를 공유한다. 한 prefix로 생성한 resource를 다른 prefix로 읽어도 같은 lifecycle state를 반환하며 response marker만 요청 prefix에 맞춘다.
 
-`/v0alpha2`는 `v1.0.0` 이후 최소 180일과 두 번의 후속 minor release 중 더 긴 기간 동안 지원한다. 제거 전 release note와 machine-readable admission input에 end-of-support version/date, migration evidence와 rollback limitation을 기록한다. support owner는 repository maintainers다.
+`/v0alpha2`는 `v1.0.0` 출고 시 최소 180일과 두 번의 후속 minor release 중 더 긴 기간을 약속했다. 2026-08-23 repository retirement가 이 약속과 repository maintainer support ownership을 종료했다. 이 문서는 현재 지원이나 향후 migration 작업을 약속하지 않는다.
 
 ## Rollback
 

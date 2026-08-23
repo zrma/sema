@@ -7,6 +7,7 @@ cd "$repo_root"
 for required_file in \
   LICENSE \
   README.md \
+  SECURITY.md \
   AGENTS.md \
   Dockerfile \
   .dockerignore \
@@ -56,6 +57,7 @@ for required_file in \
   docs/status.md \
   docs/roadmap.md \
   docs/development-stages.md \
+  docs/retirement.md \
   docs/architecture.md \
   docs/domain-model.md \
   docs/lifecycle.md \
@@ -176,6 +178,7 @@ for required_file in \
   docs/milestones/0041-authenticated-service-runtime/spec.md \
   docs/milestones/0042-service-product-readiness/spec.md \
   docs/milestones/0043-framework-contract-closure/spec.md \
+  docs/milestones/0044-repository-retirement/spec.md \
   scripts/build-release.sh \
   scripts/check-container.sh \
   scripts/check-postgres.sh \
@@ -212,6 +215,19 @@ grep -Fxq '  class: public' docs/REPO_MANIFEST.yaml || {
   printf 'repository check failed: manifest publication class must be public\n' >&2
   exit 1
 }
+
+grep -Fxq 'development_phase: retired' docs/REPO_MANIFEST.yaml &&
+  grep -Fxq '  supported_versions: []' docs/REPO_MANIFEST.yaml &&
+  grep -Fq 'No versions are supported' README.md &&
+  grep -Fq 'No versions are supported.' SECURITY.md || {
+  printf 'repository check failed: retirement state is inconsistent\n' >&2
+  exit 1
+}
+
+if scripts/check-release-admission.sh v1.0.0 >/dev/null 2>&1; then
+  printf 'repository check failed: retired repository must block release admission\n' >&2
+  exit 1
+fi
 
 scripts/check-agent-harness-interface.sh
 scripts/check-publication-boundary.py --self-test

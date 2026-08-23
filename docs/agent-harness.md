@@ -144,13 +144,14 @@ rule, profile, schema validation, fixture 또는 repository overlay에 기계화
 - load/failure validation은 임시 single-writer runtime만 소유하며 external endpoint, durable user data나 machine inventory를 대상으로 실행하지 않는다.
 - container example은 host loopback 밖에 unauthenticated port를 열지 않으며 same journal의 replica 수를 1보다 크게 만들지 않는다.
 - benchmark history는 CPU model, host/path와 raw stdout을 artifact에 넣지 않고 aggregate profile report만 보존한다.
-- stable release tag는 release admission gate와 별도 publication/private-inventory approval을 모두 요구한다.
+- repository retirement 이후 새 release tag는 금지된다. 과거 release admission 문서는 historical evidence로만 보존한다.
 
 ## Related Documents
 
 - Navigation: `docs/HANDOFF.md`.
 - Long-term lifecycle: `docs/development-stages.md`.
 - Current state and direction: `docs/status.md`, `docs/roadmap.md`.
+- Repository retirement: `docs/retirement.md`, `docs/milestones/0044-repository-retirement/spec.md`.
 - Architecture: `docs/architecture.md`.
 - Workloads and decisions: `docs/reference-workloads.md`, `docs/decisions/0001-implementation-baseline.md`.
 - Completed foundation: `docs/milestones/0001-foundation/spec.md`, `docs/milestones/0001-foundation/decisions.md`.

@@ -1,5 +1,7 @@
 # Sema v1.0.0
 
+> Historical release evidence. Repository retirement on 2026-08-23 ended all support and future release commitments; see `docs/retirement.md`.
+
 ## Stable Scope
 
 This release admits the authenticated HTTP `/v1` service wire as Sema's stable public surface. The Go `github.com/zrma/sema/alpha` package, diagnostic schemas, metrics and deployment-specific configuration remain experimental or independently versioned.

@@ -281,7 +281,7 @@ P31은 실제 consumer나 production traffic을 기다리는 deployment program�
 
 ## Completed Program: Framework Contract Closure
 
-`docs/development-stages.md`는 P0–P28 matcher framework core, P29–P31 reference service runtime과 P32 framework contract closure의 세 단계 lifecycle을 소유한다. P32는 실제 game integration이나 기존 service migration이 아니라 stable contract와 repository-owned cross-version evidence를 닫는 마지막 계획 개발 단계였으며, 완료 뒤 maintenance mode로 전환했다.
+`docs/development-stages.md`는 P0–P28 matcher framework core, P29–P31 reference service runtime과 P32 framework contract closure의 세 단계 lifecycle을 소유한다. P32는 실제 game integration이나 기존 service migration이 아니라 stable contract와 repository-owned cross-version evidence를 닫는 마지막 계획 개발 단계였으며, 완료 뒤 maintenance mode로 전환했다. 이 maintenance 기간은 2026-08-23 repository retirement로 종료되었다.
 
 ## P32: Framework Contract Closure And Maintenance Handoff
 
@@ -293,6 +293,12 @@ P31은 실제 consumer나 production traffic을 기다리는 deployment program�
 - [x] stable admission과 release evidence
 - [x] maintenance-only handoff와 active development milestone 종료
 
-## Maintenance Mode
+## Completed Retirement
 
-계획된 P0–P32 제품 개발은 완료되었고 활성 development milestone은 없다. 기본 작업 범위는 security/dependency/toolchain maintenance, stable contract를 보존하는 bug·conformance·regression 수정, 문서·release reproducibility·supported compatibility matrix 유지다. 새 기능, integration, deployment program 또는 migration은 별도 재개 결정과 새 milestone이 있어야 시작한다.
+- [x] README, handoff, status와 manifest에 퇴역 상태와 날짜 명시
+- [x] supported version과 security/bug/dependency/compatibility/release 유지 약속 종료
+- [x] 기존 source, tag, release, 문서와 evidence의 read-only 보존 경계 확정
+- [x] 새 release admission 차단
+- [x] 재개에 archive 해제, owner 결정, 새 milestone과 새 support/security policy 요구
+
+현재 계획되거나 허용된 후속 작업은 없다. `docs/retirement.md`가 최종 lifecycle 경계를 소유한다.

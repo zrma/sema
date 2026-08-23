@@ -1,5 +1,7 @@
 # Sema
 
+> **Archived on 2026-08-23.** This repository is preserved as a read-only historical reference. No versions are supported and no security, dependency, bug, compatibility, or release updates are planned. See [`docs/retirement.md`](docs/retirement.md).
+
 Sema는 플레이어와 파티를 제약 조건에 맞는 게임 세션으로 구성하는 multiplayer match composition engine이다.
 
 이름은 서로 다른 두 영역을 하나로 묶는 고대 이집트의 [Sema-Tawy](https://www.metmuseum.org/art/collection/search/570445) 상징에서 가져왔다. 저장소 이름은 은유를 제공하지만 코드와 API는 `MatchTicket`, `BackfillTicket`, `ProposalBatch`, `MatchProposal`, `Reservation`, `Assignment`처럼 업계에서 통용되는 명시적 용어를 사용한다.
@@ -10,7 +12,7 @@ P0부터 P28 matcher V0 exit, P29 service productization entry와 P30 authentica
 
 P31에서는 PostgreSQL primary와 stateless service replica를 표준 runtime으로 승격했다. `sema-conformance`가 OIDC 인증 실패, tenant isolation과 complete lifecycle을, two-replica matrix가 reservation single-winner, restart와 PostgreSQL outage/recovery를 검증한다. `sema-standard-postgres-v1`은 same-tenant concurrent commit deadlock 회귀를 차단하고 64-request admission, 16/2 PostgreSQL pool, 5초 operation deadline과 p95 750ms reference regression budget을 반복 측정한다. 표준 runtime은 bounded Prometheus metric/redacted trace/reference alert를 제공하고 native PostgreSQL checkpoint를 destructive restore한 뒤 operation replay, terminal assignment와 새 API write까지 검증한다.
 
-Sema는 기존 배포나 실제 게임 트래픽을 이전하는 프로젝트가 아니라 standalone general-purpose matchmaking service다. P31 product-readiness와 마지막 계획 개발 milestone인 P32 Framework Contract Closure를 완료했다. ADR 0033은 HTTP `/v1`만 stable surface로 정하고 Go `alpha`는 experimental로 유지한다. signed `v1.0.0` release, `v0.4.0 ↔ v1.0.0` tagged matrix와 180일/2개 minor compatibility 약속을 검증했으며, 현재 활성 개발 milestone 없이 maintenance mode에 있다.
+Sema는 기존 배포나 실제 게임 트래픽을 이전하는 프로젝트가 아니라 standalone general-purpose matchmaking service다. P31 product-readiness와 마지막 계획 개발 milestone인 P32 Framework Contract Closure를 완료했다. ADR 0033은 HTTP `/v1`만 stable surface로 정하고 Go `alpha`는 experimental로 유지한다. signed `v1.0.0` release, `v0.4.0 ↔ v1.0.0` tagged matrix와 당시의 180일/2개 minor compatibility 약속을 검증했다. 2026-08-23부로 프로젝트를 퇴역했으며 기존 release와 계약 문서는 과거 출고 시점의 evidence일 뿐 현재 지원 약속이 아니다.
 
 ## Public Contract
 
@@ -36,7 +38,8 @@ Sema는 기존 배포나 실제 게임 트래픽을 이전하는 프로젝트가
 - `docs/HANDOFF.md`: 무컨텍스트 작업 시작점.
 - `docs/status.md`: 현재 구현 상태와 리스크.
 - `docs/roadmap.md`: milestone 순서와 완료 기준.
-- `docs/development-stages.md`: 세 개의 장기 개발 단계와 maintenance-mode 종료점.
+- `docs/development-stages.md`: 세 개의 장기 개발 단계, 과거 maintenance handoff와 현재 퇴역 상태.
+- `docs/retirement.md`: 지원 종료, 보존 범위와 재개 조건.
 - `docs/architecture.md`: 초기 시스템 경계와 핵심 invariant.
 - `docs/domain-model.md`: entity identity, freshness, ownership 계약.
 - `docs/lifecycle.md`: ticket, reservation, assignment 전이와 typed failure.
@@ -49,7 +52,8 @@ Sema는 기존 배포나 실제 게임 트래픽을 이전하는 프로젝트가
 - `docs/matcher-conformance.md`: matcher V0 invariant와 executable test matrix.
 - `docs/milestones/0040-service-productization-entry/spec.md`: persistence/API 제품화 milestone의 시작 계약.
 - `docs/milestones/0042-service-product-readiness/spec.md`: 완료된 표준 runtime, compatibility와 operational evidence milestone.
-- `docs/milestones/0043-framework-contract-closure/spec.md`: 완료된 stable contract closure와 maintenance handoff milestone.
+- `docs/milestones/0043-framework-contract-closure/spec.md`: 완료된 stable contract closure와 과거 maintenance handoff milestone.
+- `docs/milestones/0044-repository-retirement/spec.md`: 완료된 repository retirement milestone.
 - `docs/repository-adapter-evidence.md`: persistent prototype의 crash/contention evidence와 storage decision outcome.
 - `docs/postgres-repository.md`: PostgreSQL schema, transaction, migration과 no-Redis 운영 경계.
 - `docs/oidc-authentication.md`: provider-neutral JWT claim과 permission mapping 계약.

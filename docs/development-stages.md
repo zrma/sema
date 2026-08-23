@@ -32,12 +32,16 @@ Sema의 장기 개발은 세 개의 굵은 단계로 닫는다. 이 구분은 �
 
 실제 game integration은 adoption evidence일 수 있지만 Stage 3의 입력이나 완료 조건이 아니다. 특정 provider, deployment, production traffic 또는 기존 system의 migration/cutover도 이 단계에 포함하지 않는다.
 
-## Maintenance Mode
+## Historical Maintenance Mode
 
-현재 lifecycle 상태다. Stage 3 완료로 Sema의 계획된 제품 개발은 종료했으며 활성 development milestone은 없다. 이후 기본 허용 범위는 다음과 같다.
+Stage 3 완료 뒤 2026-08-23 repository retirement 전까지 적용했던 lifecycle이다. 당시 기본 허용 범위는 다음과 같았다.
 
 - security, dependency와 toolchain maintenance.
 - stable contract를 보존하는 bug, conformance와 regression 수정.
 - 문서, release reproducibility와 supported compatibility matrix 유지.
 
 새 matcher 기능, public surface 확장, provider-specific integration, production deployment program 또는 기존 service migration은 자동 후속 단계가 아니다. 별도 재개 결정과 새 milestone 없이 시작하지 않는다.
+
+## Current Lifecycle: Retired
+
+2026-08-23부로 maintenance mode를 종료하고 저장소를 퇴역했다. 지원되는 버전은 없으며 security, dependency, toolchain, bug, compatibility 또는 release 작업을 계획하지 않는다. source, tag, release, 문서와 executable evidence는 역사적 참고 자료로만 보존한다. 재개 조건은 `docs/retirement.md`가 소유한다.

@@ -1,5 +1,7 @@
 # Release Workflow
 
+> Historical workflow. Repository retirement on 2026-08-23 blocks new releases; see `docs/retirement.md`.
+
 ## Distribution Surfaces
 
 - Go module source tag: `github.com/zrma/sema`와 public `alpha` package.

@@ -1,7 +1,17 @@
 schema_version: 1
 module: github.com/zrma/sema
-development_phase: maintenance
+development_phase: retired
 active_development_milestone: none
+retirement:
+  effective_date: 2026-08-23
+  document: docs/retirement.md
+  supported_versions: []
+  security_updates: false
+  dependency_updates: false
+  bug_fixes: false
+  compatibility_updates: false
+  new_releases: false
+  unarchive_requires_owner_decision: true
 license: LICENSE
 entrypoint: docs/HANDOFF.md
 agent_harness: docs/agent-harness.md
@@ -18,6 +28,7 @@ service_productization_entry: docs/milestones/0040-service-productization-entry/
 authenticated_service_runtime: docs/milestones/0041-authenticated-service-runtime/spec.md
 service_product_readiness: docs/milestones/0042-service-product-readiness/spec.md
 framework_contract_closure: docs/milestones/0043-framework-contract-closure/spec.md
+repository_retirement: docs/milestones/0044-repository-retirement/spec.md
 repository_adapter_evidence: docs/repository-adapter-evidence.md
 postgres_repository: docs/postgres-repository.md
 target_api: docs/target-api.md
@@ -173,6 +184,7 @@ publication:
   public_push_requires_machine_local_inventory_gate: true
 
 release:
+  status: historical
   alpha_admitted: false
   stable_admitted: true
   stable_release: v1.0.0
