@@ -6,6 +6,8 @@ Sema was retired on 2026-08-23 after the planned P0–P32 program, stable contra
 
 This decision supersedes maintenance-mode wording and all ongoing support, deprecation and release commitments in earlier documents. Those documents, tags and release assets remain evidence of what was built and verified at their publication time.
 
+A one-time archive maintenance pass refreshed AI-first to v1.10.7 and isolated disposable PostgreSQL rehearsal data. The original retirement date, support boundary and release freeze remain in effect.
+
 ## Current Support Boundary
 
 - Supported versions: none.

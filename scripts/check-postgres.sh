@@ -32,7 +32,7 @@ for report in runtime-failure-matrix.json service-workload.json postgres-recover
 done
 
 image="postgres:17.10-alpine3.24@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193"
-container="sema-postgres-check-$$"
+container=
 password="sema-integration-only"
 rehearsal_schema="sema_backup_rehearsal"
 rehearsal_directory=""
@@ -42,7 +42,9 @@ recovery_directory=""
 container_recovery_dump="/tmp/sema-standard-recovery.dump"
 
 cleanup() {
-  docker rm -f "$container" >/dev/null 2>&1 || true
+  if [ -n "$container" ]; then
+    docker rm -fv "$container" >/dev/null 2>&1 || true
+  fi
   if [ -n "$rehearsal_directory" ]; then
     rm -f -- "$rehearsal_directory/v0.journal" "$rehearsal_directory/manifest.json"
     rmdir -- "$rehearsal_directory" >/dev/null 2>&1 || true
@@ -55,7 +57,8 @@ cleanup() {
     rm -rf "$report_dir"
   fi
 }
-trap cleanup EXIT HUP INT TERM
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
 
 command -v docker >/dev/null 2>&1 || {
   printf 'postgres check failed: docker is required\n' >&2
@@ -66,12 +69,12 @@ docker info >/dev/null 2>&1 || {
   exit 1
 }
 
-docker run -d \
-  --name "$container" \
+container=$(docker run --rm -d \
+  --tmpfs /var/lib/postgresql/data \
   -e POSTGRES_DB=sema_test \
   -e POSTGRES_PASSWORD="$password" \
   -p 127.0.0.1::5432 \
-  "$image" >/dev/null
+  "$image")
 
 attempt=0
 until docker exec "$container" pg_isready -U postgres -d sema_test >/dev/null 2>&1; do
